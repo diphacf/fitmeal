@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Gói định kỳ | FITMEAL{% endblock %}
+{% block content %}
+<main class="container py-4">
+  <header class="page-head">
+    <h1>Gói ăn định kỳ</h1>
+    <p>3 bữa sáng, trưa, tối mỗi ngày, miễn phí giao, đổi món trong cùng chế độ ăn bất cứ lúc nào. Giá gói tính theo lượng nguyên liệu cần nấu cho đúng thể trạng; khi chọn gói, FITMEAL dựng thực đơn từng bữa và bỏ món bạn dị ứng.</p>
+    <p class="small text-muted mb-0" id="priceBasis" role="status"></p>
+  </header>
+  <div class="plan-list" id="plans" aria-live="polite"></div>
+  <section id="planBuilder" class="card p-3 mt-4" hidden aria-labelledby="selectedPlan">
+    <h2 class="h5 fw-bold" id="selectedPlan"></h2>
+    <div id="planGate" role="status"></div>
+    <form id="previewForm" class="row g-2 align-items-end" hidden>
+      <div class="col-sm-6 col-md-4">
+        <label class="form-label small mb-1" for="startDate">Ngày bắt đầu</label>
+        <input class="form-control" id="startDate" type="date" required>
+      </div>
+      <div class="col-sm-6 col-md-4"><button class="btn btn-leaf w-100" type="submit" id="previewBtn">Xem thực đơn của tôi</button></div>
+      <div class="col-12 text-danger small" id="previewMsg" role="alert"></div>
+    </form>
+    <div id="planPreview" class="mt-3" aria-live="polite"></div>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}/static/js/subscription.js"></script>{% endblock %}

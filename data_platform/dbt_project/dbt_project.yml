@@ -1,0 +1,15 @@
+name: fitmeal
+version: "1.0"
+profile: fitmeal
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+vars:
+  plan_start_month: "2026-01-01"  # Tháng 1 của Bảng 7.3
+
+models:
+  fitmeal:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

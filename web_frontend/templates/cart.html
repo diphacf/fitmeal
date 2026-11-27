@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Giỏ hàng | FITMEAL{% endblock %}
+{% block content %}
+<main class="container py-4">
+  <h1 class="h3 fw-bold mb-3">Giỏ hàng và thanh toán</h1>
+  <div class="row g-4">
+    <div class="col-lg-7"><div class="card p-3" id="cartPage" aria-live="polite"></div></div>
+    <div class="col-lg-5">
+      <form id="checkoutForm" class="card p-3">
+        <div class="d-flex justify-content-between fw-bold mb-1"><span>Tạm tính</span><span class="price" id="subtotal">0&nbsp;₫</span></div>
+        <p class="small text-muted">Đơn lẻ có phí giao 15.000&nbsp;₫. Tổng tiền cuối cùng (sau mã giảm giá và phí giao) hiện sau khi bấm Đặt hàng.</p>
+        <label class="form-label" for="coupon">Mã giảm giá</label>
+        <input class="form-control mb-2" id="coupon" maxlength="30" placeholder="Nhập mã nếu có, ví dụ FITMEAL10">
+        <label class="form-label" for="slot">Khung giờ giao</label>
+        <select class="form-select mb-2" id="slot">
+          <option value="07:00-08:00">Sáng 07:00–08:00</option><option value="11:00-12:00">Trưa 11:00–12:00</option>
+          <option value="17:00-18:00">Tối 17:00–18:00</option>
+        </select>
+        <label class="form-label" for="address">Địa chỉ giao</label>
+        <input class="form-control mb-2" id="address" minlength="5" maxlength="300" required>
+        <label class="form-label" for="payment">Thanh toán</label>
+        <select class="form-select mb-3" id="payment">
+          <option value="momo">QR MoMo (mô phỏng)</option><option value="vnpay">QR VNPay (mô phỏng)</option>
+          <option value="bank_transfer">Chuyển khoản</option><option value="cod">Tiền mặt khi nhận (COD)</option>
+        </select>
+        <button class="btn btn-leaf w-100" type="submit">Đặt hàng</button>
+        <div class="text-danger small mt-2" id="checkoutMsg" role="alert"></div>
+      </form>
+    </div>
+  </div>
+  <div class="card p-3 mt-4" id="paymentResult" hidden></div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}/static/js/cart.js"></script>{% endblock %}

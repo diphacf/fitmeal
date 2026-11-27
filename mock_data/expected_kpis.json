@@ -1,0 +1,116 @@
+{
+  "note": "Dữ liệu mô phỏng. Doanh thu = quantity × unit_price của đơn paid, không gồm shipping_fee/platform_fee.",
+  "counts": {
+    "meals": 23,
+    "orders": 2379,
+    "order_items": 4402,
+    "subscriptions": 315
+  },
+  "monthly": {
+    "1": {
+      "total_revenue": 49987000,
+      "subscription_revenue": 20286000,
+      "retail_revenue": 29701000,
+      "variable_cost_cogs": 21999987,
+      "fixed_cost": 43000000,
+      "net_profit": -15012987
+    },
+    "2": {
+      "total_revenue": 64999000,
+      "subscription_revenue": 29666000,
+      "retail_revenue": 35333000,
+      "variable_cost_cogs": 27000041,
+      "fixed_cost": 43000000,
+      "net_profit": -5001041
+    },
+    "3": {
+      "total_revenue": 74989000,
+      "subscription_revenue": 35128000,
+      "retail_revenue": 39861000,
+      "variable_cost_cogs": 30000006,
+      "fixed_cost": 43000000,
+      "net_profit": 1988994
+    },
+    "4": {
+      "total_revenue": 84975000,
+      "subscription_revenue": 43399000,
+      "retail_revenue": 41576000,
+      "variable_cost_cogs": 34000002,
+      "fixed_cost": 43000000,
+      "net_profit": 7974998
+    },
+    "5": {
+      "total_revenue": 94985000,
+      "subscription_revenue": 54242000,
+      "retail_revenue": 40743000,
+      "variable_cost_cogs": 38000051,
+      "fixed_cost": 45000000,
+      "net_profit": 11984949
+    },
+    "6": {
+      "total_revenue": 104995000,
+      "subscription_revenue": 62128000,
+      "retail_revenue": 42867000,
+      "variable_cost_cogs": 42000037,
+      "fixed_cost": 48000000,
+      "net_profit": 14994963
+    },
+    "7": {
+      "total_revenue": 114978000,
+      "subscription_revenue": 68033000,
+      "retail_revenue": 46945000,
+      "variable_cost_cogs": 45999872,
+      "fixed_cost": 51000000,
+      "net_profit": 17978128
+    },
+    "8": {
+      "total_revenue": 119990000,
+      "subscription_revenue": 71398000,
+      "retail_revenue": 48592000,
+      "variable_cost_cogs": 48000053,
+      "fixed_cost": 52000000,
+      "net_profit": 19989947
+    },
+    "9": {
+      "total_revenue": 124985000,
+      "subscription_revenue": 77689000,
+      "retail_revenue": 47296000,
+      "variable_cost_cogs": 50000044,
+      "fixed_cost": 53000000,
+      "net_profit": 21984956
+    },
+    "10": {
+      "total_revenue": 129986000,
+      "subscription_revenue": 78790000,
+      "retail_revenue": 51196000,
+      "variable_cost_cogs": 51999917,
+      "fixed_cost": 55000000,
+      "net_profit": 22986083
+    }
+  },
+  "total_revenue": 964869000,
+  "total_net_profit": 99868990,
+  "subscription_pct": 56.04,
+  "subscription_pct_month_6_10": 60.18,
+  "revenue_by_diet": {
+    "gym": 426837000,
+    "man": 353482000,
+    "chay": 184550000
+  },
+  "platform_fee_total": 21566160,
+  "shipping_fee_total": 19905000,
+  "active_subscriptions": {
+    "chay": 2,
+    "man": 5,
+    "gym": 3
+  },
+  "daily_meals_to_cook": 30,
+  "renewal_rate_pct": 42.95,
+  "low_stock_meal_ids": [
+    8,
+    9,
+    10,
+    12
+  ],
+  "waste_rate_pct_assumption": 3.2
+}

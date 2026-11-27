@@ -1,0 +1,27 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.duckdb
+*.duckdb.wal
+*.db
+data/
+# Kho AI marts cho bản Render: chỉ bảng tổng hợp fct_*, không dữ liệu cá nhân
+!deploy/fitmeal_ai_marts.duckdb
+reports_exported/
+_site/
+demo_qr.png
+# dbt
+data_platform/dbt_project/target/
+data_platform/dbt_project/logs/
+data_platform/dbt_project/dbt_packages/
+logs/
+# dlt / dagster
+.dlt/
+.dagster/
+
+# Claude Code: cấu hình cá nhân
+.claude/settings.local.json

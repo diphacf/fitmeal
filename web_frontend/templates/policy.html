@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Chính sách | FITMEAL{% endblock %}
+{% block content %}
+<main class="container py-4 prose">
+  <h1 class="h3 fw-bold">Chính sách FITMEAL</h1>
+  <p class="small text-muted">Cập nhật dự thảo: 19/11/2026</p>
+  <p>FITMEAL là nền tảng thương mại điện tử cung cấp các suất ăn dinh dưỡng và gói ăn định kỳ theo nhu cầu của khách hàng. Chúng tôi hướng đến sự minh bạch trong thông tin sản phẩm, quy trình đặt hàng và chính sách hỗ trợ khách hàng.</p>
+  <nav aria-label="Mục lục">
+    <ol>
+      <li><a href="#doi-tra">Chính sách đổi trả và hoàn tiền</a></li>
+      <li><a href="#chat-luong">Chính sách chất lượng và an toàn thực phẩm</a></li>
+      <li><a href="#van-chuyen">Chính sách vận chuyển và giao hàng</a></li>
+      <li><a href="#thanh-toan">Chính sách thanh toán và hủy đơn hàng</a></li>
+      <li><a href="#privacy">Chính sách bảo mật và quyền riêng tư</a></li>
+      <li><a href="#lien-he">Liên hệ và giải quyết phản hồi</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="doi-tra">1. Chính sách đổi trả và hoàn tiền</h2>
+  <h3>1.1. Trường hợp được hỗ trợ</h3>
+  <p>Khách hàng có thể yêu cầu FITMEAL kiểm tra và hỗ trợ đổi suất ăn hoặc hoàn tiền trong những trường hợp sau:</p>
+  <ul>
+    <li>Giao sai món ăn hoặc sai số lượng so với đơn hàng đã xác nhận.</li>
+    <li>Suất ăn bị đổ, hư hỏng hoặc có dấu hiệu không bảo đảm chất lượng khi nhận.</li>
+    <li>Sản phẩm có thành phần không đúng với thông tin đã công bố hoặc tùy chọn được xác nhận trong đơn hàng.</li>
+    <li>Các trường hợp khác mà FITMEAL có trách nhiệm giải quyết theo quy định pháp luật.</li>
+  </ul>
+  <h3>1.2. Thời gian và cách thức yêu cầu</h3>
+  <p>Khách hàng được khuyến nghị gửi phản ánh trong vòng 2 giờ kể từ khi nhận hàng để thuận tiện cho việc xác minh tình trạng suất ăn.</p>
+  <p>Khi phản ánh, khách hàng cung cấp mã đơn hàng, mô tả vấn đề và hình ảnh sản phẩm (nếu có) qua trang <a href="{{ base }}/contact">Liên hệ</a> của FITMEAL.</p>
+  <p>Thời hạn 2 giờ là mốc tiếp nhận ưu tiên của dự án, không nhằm loại trừ quyền khiếu nại hợp pháp của khách hàng đối với sản phẩm không bảo đảm chất lượng hoặc an toàn.</p>
+  <h3>1.3. Phương án giải quyết</h3>
+  <p>Sau khi kiểm tra thông tin, FITMEAL sẽ xác định phương án phù hợp:</p>
+  <ul>
+    <li>Đổi suất ăn khác tương đương, nếu có thể thực hiện.</li>
+    <li>Hoàn lại giá trị phần sản phẩm bị lỗi hoặc giá trị đơn hàng tương ứng với trách nhiệm của FITMEAL.</li>
+    <li>Thỏa thuận phương án hỗ trợ khác với khách hàng.</li>
+  </ul>
+  <p>Thời gian xử lý và phương thức hoàn tiền sẽ được thông báo khi tiếp nhận, tùy thuộc vào tình trạng đơn hàng và phương thức thanh toán.</p>
+  <p>Đối với phiên bản học tập, việc đổi trả và hoàn tiền chỉ được mô phỏng, không phát sinh giao dịch hoàn tiền thật.</p>
+
+  <h2 id="chat-luong">2. Chính sách chất lượng và an toàn thực phẩm</h2>
+  <h3>2.1. Thông tin sản phẩm</h3>
+  <p>FITMEAL hiển thị tên món ăn, giá bán, thành phần nguyên liệu và các chỉ số dinh dưỡng như calories, protein, carbohydrate và chất béo.</p>
+  <p>Các giá trị dinh dưỡng là thông tin tính toán hoặc ước tính dựa trên dữ liệu nguyên liệu và khẩu phần, có thể có sai lệch so với sản phẩm được chế biến thực tế.</p>
+  <h3>2.2. An toàn thực phẩm</h3>
+  <p>Trong mô hình vận hành đề xuất, FITMEAL hướng đến việc sử dụng nguyên liệu có thể truy xuất nguồn gốc, bảo đảm quy trình chế biến, đóng gói, vận chuyển và bảo quản phù hợp với yêu cầu an toàn thực phẩm.</p>
+  <p>Thông tin về quy trình bếp, vật liệu bao bì hoặc chứng nhận an toàn thực phẩm chỉ được công bố như cam kết vận hành thực tế khi đã có căn cứ xác minh.</p>
+  <h3>2.3. Xử lý sản phẩm không đạt chất lượng</h3>
+  <p>Đối với suất ăn giao sai, hư hỏng hoặc không bảo đảm an toàn, khách hàng có thể yêu cầu kiểm tra, đổi sản phẩm hoặc hoàn tiền theo Mục 1.</p>
+  <p>Do thực phẩm chế biến sẵn có đặc tính dễ hư hỏng, FITMEAL áp dụng chính sách bảo đảm chất lượng và hỗ trợ sau bán hàng thay cho hình thức bảo hành sửa chữa như đối với hàng hóa sử dụng lâu dài.</p>
+  <p>Thông tin dinh dưỡng trên website không thay thế tư vấn chuyên môn từ bác sĩ hoặc chuyên gia dinh dưỡng.</p>
+
+  <h2 id="van-chuyen">3. Chính sách vận chuyển và giao hàng</h2>
+  <h3>3.1. Khung giờ giao hàng</h3>
+  <p>FITMEAL thiết kế 3 khung giờ giao hàng mỗi ngày:</p>
+  <ul>
+    <li>Buổi sáng: 07:00–08:00.</li>
+    <li>Buổi trưa: 11:00–12:00.</li>
+    <li>Buổi tối: 17:00–18:00.</li>
+  </ul>
+  <p>Khách hàng lựa chọn khung giờ khi đặt hàng. Đây là các khung giờ giao hàng dự kiến trong mô hình vận hành của FITMEAL.</p>
+  <h3>3.2. Phí vận chuyển</h3>
+  <ul>
+    <li>Đơn hàng lẻ: 15.000&nbsp;₫/đơn theo cấu hình mặc định của dự án.</li>
+    <li>Gói ăn định kỳ: miễn phí vận chuyển trong giá trị gói mô phỏng.</li>
+  </ul>
+  <p>Phí vận chuyển và tổng số tiền được hiển thị tại bước xác nhận đơn hàng.</p>
+  <h3>3.3. Giao hàng chậm hoặc không thành công</h3>
+  <p>Trong trường hợp xảy ra sự cố về địa chỉ, thời gian giao hàng hoặc sản phẩm, khách hàng có thể liên hệ FITMEAL để kiểm tra và yêu cầu hỗ trợ.</p>
+  <p>Phạm vi giao hàng thực tế cần được công bố trước khi triển khai hoạt động kinh doanh chính thức.</p>
+  <p>Khách hàng chỉ nên thực hiện thanh toán qua các phương thức được hiển thị và xác nhận trên website, không chuyển khoản vào tài khoản lạ theo yêu cầu của người giao hàng.</p>
+
+  <h2 id="thanh-toan">4. Chính sách thanh toán và hủy đơn hàng</h2>
+  <h3>4.1. Phương thức thanh toán</h3>
+  <p>FITMEAL hỗ trợ các phương thức thanh toán được mô phỏng trên hệ thống:</p>
+  <ul>
+    <li>MoMo (QR mô phỏng).</li>
+    <li>VNPay (QR mô phỏng).</li>
+    <li>Chuyển khoản ngân hàng.</li>
+    <li>Thanh toán khi nhận hàng (COD), với các điều kiện được hệ thống kiểm tra.</li>
+  </ul>
+  <p>Lưu ý: FITMEAL là dự án học tập. Các phương thức thanh toán hiện tại phục vụ mục đích trình diễn chức năng và không thu tiền thật.</p>
+  <h3>4.2. Hủy đơn hàng</h3>
+  <p>Khách hàng có thể tự hủy đơn hàng đang ở trạng thái chờ thanh toán thông qua mục <a href="{{ base }}/login">Tài khoản</a>.</p>
+  <p>Đối với đơn hàng đã chuyển sang trạng thái thanh toán thành công hoặc đang thực hiện, hệ thống hiện không hỗ trợ tự hủy trực tiếp. Khách hàng có thể gửi yêu cầu hỗ trợ qua trang <a href="{{ base }}/contact">Liên hệ</a>.</p>
+  <h3>4.3. Gói ăn định kỳ</h3>
+  <p>Khách hàng có thể lựa chọn gói ăn theo thời hạn và chế độ dinh dưỡng được cung cấp trên website.</p>
+  <p>Giá gói, ngày bắt đầu, thời gian sử dụng và tổng số tiền được hiển thị khi xác nhận đăng ký. Việc tạm dừng, thay đổi thực đơn hoặc gia hạn phụ thuộc vào trạng thái gói và các điều kiện được hệ thống hỗ trợ.</p>
+
+  <h2 id="privacy">5. Chính sách bảo mật và quyền riêng tư</h2>
+  <h3>5.1. Thông tin được thu thập</h3>
+  <p>Để cung cấp các chức năng của website, FITMEAL có thể thu thập và xử lý:</p>
+  <ul>
+    <li>Thông tin tài khoản: họ tên, email, số điện thoại, địa chỉ và thông tin xác thực.</li>
+    <li>Thông tin dinh dưỡng cá nhân: tuổi, giới tính, chiều cao, cân nặng, mức độ vận động, mục tiêu dinh dưỡng và danh sách dị ứng thực phẩm.</li>
+    <li>Thông tin giao dịch: món ăn, đơn hàng, gói đăng ký, địa chỉ giao hàng, trạng thái và phương thức thanh toán.</li>
+    <li>Thông tin tương tác: đánh giá sản phẩm, phản hồi và nội dung liên hệ.</li>
+  </ul>
+  <h3>5.2. Mục đích sử dụng</h3>
+  <p>Thông tin được sử dụng trong phạm vi cần thiết để:</p>
+  <ul>
+    <li>Quản lý tài khoản, đơn hàng và gói ăn.</li>
+    <li>Đề xuất khẩu phần và thực đơn phù hợp với thông tin dinh dưỡng người dùng cung cấp.</li>
+    <li>Hạn chế lựa chọn những món có thành phần dị ứng đã được người dùng khai báo.</li>
+    <li>Tiếp nhận phản hồi và hỗ trợ khách hàng.</li>
+    <li>Tạo báo cáo, thống kê nhằm đánh giá hoạt động của hệ thống.</li>
+  </ul>
+  <p>Các thông tin liên quan đến thể trạng và dị ứng cần được xử lý thận trọng, chỉ sử dụng cho mục đích đã thông báo và có cơ sở xử lý dữ liệu phù hợp.</p>
+  <h3>5.3. Bảo vệ và quản lý dữ liệu</h3>
+  <p>FITMEAL sử dụng các cơ chế bảo vệ tài khoản như mã hóa một chiều mật khẩu và phân quyền truy cập theo chức năng.</p>
+  <p>Tuy nhiên, không có hệ thống lưu trữ trực tuyến nào có thể bảo đảm an toàn tuyệt đối trước mọi rủi ro kỹ thuật.</p>
+  <p>Dữ liệu phục vụ báo cáo quản trị cần được giới hạn quyền truy cập và ưu tiên sử dụng dưới dạng thống kê, tổng hợp khi phù hợp.</p>
+  <h3>5.4. Quyền của người dùng</h3>
+  <p>Người dùng có thể xem, cập nhật thông tin hồ sơ và sử dụng chức năng xóa tài khoản trên website.</p>
+  <p>Trong phiên bản thử nghiệm hiện tại, chức năng xóa tài khoản loại bỏ hoặc thay thế một số thông tin định danh chính. Một số trường hồ sơ dinh dưỡng, dị ứng và bản ghi giao dịch có thể vẫn được lưu trong cơ sở dữ liệu.</p>
+  <p>Người dùng có thể liên hệ nhóm quản lý FITMEAL để yêu cầu kiểm tra hoặc xử lý dữ liệu còn lưu. Chức năng xóa dữ liệu toàn diện cần được hoàn thiện và kiểm chứng trước khi triển khai thương mại.</p>
+  <h3>5.5. Lưu ý khi sử dụng phiên bản thử nghiệm</h3>
+  <p>Website FITMEAL hiện được phát triển phục vụ mục đích học tập và trình diễn hệ thống.</p>
+  <p>Người dùng được khuyến nghị sử dụng thông tin giả lập, không cung cấp dữ liệu sức khỏe nhạy cảm hoặc thông tin thanh toán thật khi trải nghiệm bản demo.</p>
+
+  <h2 id="lien-he">6. Liên hệ và giải quyết phản hồi</h2>
+  <p>Khách hàng có thể gửi phản ánh, yêu cầu hỗ trợ hoặc góp ý qua trang <a href="{{ base }}/contact">Liên hệ</a> trên website FITMEAL.</p>
+  <ul>
+    <li>Email: <a href="mailto:{{ contact_email }}">{{ contact_email }}</a></li>
+    <li>Điện thoại: <a href="tel:{{ contact_phone }}">{{ contact_phone }}</a></li>
+  </ul>
+  <p>Khi gửi phản hồi liên quan đến đơn hàng, khách hàng nên cung cấp mã đơn, nội dung vấn đề và thông tin liên hệ để thuận tiện cho việc kiểm tra.</p>
+  <p>FITMEAL sẽ tiếp nhận, xem xét thông tin và phản hồi theo điều kiện vận hành thực tế của dự án.</p>
+
+  <aside class="insight">
+    <h2 class="h5 fw-bold">Thông báo về phạm vi dự án</h2>
+    <p>FITMEAL là sản phẩm mô phỏng được xây dựng phục vụ bài tập môn Thương mại điện tử. Các nội dung liên quan đến giao hàng, bếp trung tâm, chất lượng thực phẩm, thanh toán và đổi trả được xây dựng theo kịch bản kinh doanh giả định.</p>
+    <p class="mb-0">Website hiện không đại diện cho một cơ sở kinh doanh thực phẩm đang cung cấp dịch vụ thương mại thực tế. Các cam kết vận hành phải được kiểm chứng và điều chỉnh trước khi triển khai kinh doanh chính thức.</p>
+  </aside>
+</main>
+{% endblock %}

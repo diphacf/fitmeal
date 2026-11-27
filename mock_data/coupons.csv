@@ -1,0 +1,5 @@
+code,discount_percent,max_uses,used_count,first_order_only,expires_at
+FITMEAL10,10,100000,0,False,
+WELCOME20,20,1000,0,True,
+HETHAN,15,100,0,False,2026-01-31 23:59:59
+HETLUOT,15,5,5,False,

@@ -1,0 +1,266 @@
+version: 2
+
+# Claude đọc các mô tả này để hiểu bảng: ghi rõ đơn vị (đồng, %) và quy ước doanh thu.
+# Quy ước: doanh thu = quantity × unit_price của đơn paid; shipping_fee và platform_fee là dòng riêng.
+models:
+  - name: stg_orders
+    description: Đơn đã thanh toán (status = paid), một dòng mỗi đơn.
+    columns:
+      - name: order_id
+        description: Mã đơn.
+        tests: [not_null, unique]
+      - name: user_id
+        description: Mã khách đặt đơn.
+      - name: subscription_id
+        description: Mã gói nếu là đơn của gói định kỳ, rỗng với đơn lẻ.
+      - name: order_type
+        description: retail (suất lẻ) hoặc subscription (gói định kỳ).
+        tests:
+          - accepted_values:
+              arguments:
+                values: [retail, subscription]
+      - name: sales_channel
+        description: Kênh bán (website, grabfood, shopeefood).
+      - name: total_price
+        description: Tiền khách trả (đồng) = tiền hàng + phí giao − giảm giá. Không dùng để tính doanh thu.
+      - name: shipping_fee
+        description: Phí giao đơn lẻ (đồng), khoản ngoài Bảng 7.3.
+      - name: platform_fee
+        description: Chiết khấu GrabFood/ShopeeFood (đồng), khoản ngoài Bảng 7.3.
+      - name: created_at
+        description: Thời điểm đặt đơn.
+      - name: plan_month
+        description: Tháng trong kế hoạch, 1 = tháng đầu của Bảng 7.3.
+
+  - name: stg_order_items
+    description: Dòng đơn hàng kèm revenue và cogs đã tính sẵn. Chưa lọc đơn paid, phải join stg_orders.
+    columns:
+      - name: order_item_id
+        description: Mã dòng đơn.
+        tests: [not_null, unique]
+      - name: order_id
+        description: Mã đơn chứa dòng này.
+      - name: meal_id
+        description: Mã món hoặc gói.
+      - name: quantity
+        description: Số phần.
+      - name: unit_price
+        description: Đơn giá bán (đồng).
+      - name: unit_cogs
+        description: Giá vốn một phần (đồng).
+      - name: revenue
+        description: quantity × unit_price (đồng).
+      - name: cogs
+        description: quantity × unit_cogs (đồng).
+
+  - name: stg_meals
+    description: Danh mục món lẻ (meal_type = retail) và gói định kỳ (meal_type = subscription).
+    columns:
+      - name: meal_id
+        description: Mã món.
+        tests: [not_null, unique]
+      - name: meal_name
+        description: Tên món hoặc gói.
+      - name: diet_type
+        description: Chế độ ăn (chay, man, gym).
+        tests:
+          - accepted_values:
+              arguments:
+                values: [chay, man, gym]
+      - name: meal_type
+        description: retail hoặc subscription.
+      - name: category
+        description: Nhóm hiển thị (Gà, Bò, Cá, Heo, Chay, Salad, Món kèm, Gói).
+      - name: new_price
+        description: Giá bán hiện tại (đồng).
+      - name: cogs_estimate
+        description: Giá vốn ước tính một phần (đồng).
+      - name: calories
+        description: Calo một phần (kcal), bằng tổng bảng nguyên liệu.
+      - name: stock
+        description: Tồn kho hiện tại (phần).
+
+  - name: stg_subscriptions
+    description: Hợp đồng gói định kỳ, một dòng mỗi gói.
+    columns:
+      - name: subscription_id
+        description: Mã gói.
+        tests: [not_null, unique]
+      - name: user_id
+        description: Mã khách mua gói.
+      - name: plan_type
+        description: Chế độ ăn của gói.
+        tests:
+          - accepted_values:
+              arguments:
+                values: [chay, man, gym]
+      - name: duration_days
+        description: Kỳ hạn 7, 14 hoặc 30 ngày.
+      - name: total_price
+        description: Giá cả gói (đồng).
+      - name: start_date
+        description: Ngày bắt đầu giao.
+      - name: end_date
+        description: Ngày giao cuối.
+      - name: status
+        description: pending, active, paused, completed hoặc cancelled.
+      - name: renewed_from_id
+        description: Mã gói cũ nếu gói này là gia hạn.
+      - name: is_paid
+        description: True khi gói đã thanh toán (active, paused, completed).
+
+  - name: stg_reviews
+    description: Điểm đánh giá món (chỉ số sao, không có nội dung bình luận hay người viết).
+    columns:
+      - name: review_id
+        description: Mã đánh giá.
+        tests: [not_null, unique]
+      - name: meal_id
+        description: Mã món được đánh giá.
+      - name: rating
+        description: Số sao 1 đến 5.
+
+  - name: fct_monthly_financials
+    description: Tài chính từng tháng theo quy ước Bảng 7.3. Dữ liệu mô phỏng.
+    columns:
+      - name: month
+        description: Tháng 1 đến 10 của kế hoạch.
+        tests: [not_null, unique]
+      - name: total_revenue
+        description: Doanh thu (đồng) = SUM(quantity × unit_price) của đơn paid. Không gồm shipping_fee, không trừ platform_fee.
+      - name: subscription_revenue
+        description: Phần doanh thu từ gói định kỳ (đồng), mục tiêu 60%.
+      - name: retail_revenue
+        description: Phần doanh thu từ suất lẻ (đồng), mục tiêu 40%.
+      - name: variable_cost_cogs
+        description: Chi phí biến đổi (đồng) = SUM(quantity × unit_cogs) của đơn paid.
+      - name: shipping_fee
+        description: Phí giao đơn lẻ (đồng), khoản ngoài Bảng 7.3.
+      - name: platform_fee
+        description: Chiết khấu GrabFood/ShopeeFood (đồng), khoản ngoài Bảng 7.3.
+      - name: fixed_cost
+        description: Chi phí cố định (đồng) theo Bảng 7.3.
+      - name: net_profit
+        description: Lợi nhuận ròng (đồng) = total_revenue − variable_cost_cogs − fixed_cost.
+      - name: cumulative_cash_flow
+        description: Dòng tiền lũy kế (đồng), xuất phát từ −100.000.000đ vốn đầu tư; về 0 là hoàn vốn.
+
+  - name: fct_plan_vs_actual
+    description: So sánh thực tế với Bảng 7.3 theo tháng; cột *_diff = thực tế − kế hoạch (đồng), âm là thấp hơn kế hoạch.
+    columns:
+      - name: month
+        description: Tháng 1 đến 10 của kế hoạch.
+        tests: [not_null, unique]
+      - name: actual_revenue
+        description: Doanh thu thực tế (đồng).
+      - name: planned_revenue
+        description: Doanh thu kế hoạch (đồng).
+      - name: revenue_diff
+        description: actual_revenue − planned_revenue (đồng).
+      - name: actual_variable_cost
+        description: Chi phí biến đổi thực tế (đồng).
+      - name: planned_variable_cost
+        description: Chi phí biến đổi kế hoạch (đồng).
+      - name: variable_cost_diff
+        description: Chênh lệch chi phí biến đổi (đồng).
+      - name: actual_net_profit
+        description: Lợi nhuận ròng thực tế (đồng).
+      - name: planned_net_profit
+        description: Lợi nhuận ròng kế hoạch (đồng).
+      - name: net_profit_diff
+        description: Chênh lệch lợi nhuận ròng (đồng).
+      - name: actual_cash_flow
+        description: Dòng tiền lũy kế thực tế (đồng).
+      - name: planned_cumulative_cash_flow
+        description: Dòng tiền lũy kế kế hoạch (đồng).
+      - name: cash_flow_diff
+        description: Chênh lệch dòng tiền lũy kế (đồng).
+
+  - name: fct_product_performance
+    description: Hiệu quả từng món lẻ và gói định kỳ, chỉ tính đơn paid. Mọi món đều có dòng, món chưa bán có số liệu bằng 0.
+    columns:
+      - name: meal_id
+        description: Mã món hoặc gói.
+        tests: [not_null, unique]
+      - name: meal_name
+        description: Tên món hoặc gói.
+      - name: diet_type
+        description: Chế độ ăn (chay, man, gym). Gộp revenue theo cột này ra doanh thu theo chế độ ăn.
+        tests:
+          - accepted_values:
+              arguments:
+                values: [chay, man, gym]
+      - name: meal_type
+        description: retail (suất lẻ) hoặc subscription (gói).
+      - name: category
+        description: Nhóm món (Gà, Bò, Cá, Heo, Chay, Salad, Món kèm, Gói).
+      - name: new_price
+        description: Giá bán hiện tại (đồng).
+      - name: stock
+        description: Tồn kho hiện tại (phần).
+      - name: quantity_sold
+        description: Số phần đã bán trong đơn paid.
+      - name: revenue
+        description: Doanh thu (đồng) = SUM(quantity × unit_price) của đơn paid.
+      - name: cogs
+        description: Giá vốn (đồng) = SUM(quantity × unit_cogs) của đơn paid.
+      - name: gross_profit
+        description: Lãi gộp (đồng) = revenue − cogs.
+      - name: gross_margin_pct
+        description: Biên lãi gộp (%) = gross_profit / revenue × 100, rỗng khi chưa bán.
+      - name: avg_rating
+        description: Điểm đánh giá trung bình (1–5 sao), rỗng khi chưa có đánh giá.
+      - name: review_count
+        description: Số lượt đánh giá.
+
+  - name: fct_subscription_metrics
+    description: Chỉ số gói định kỳ theo chế độ ăn (Mục 4.3), tính trên gói đã thanh toán. Luôn có đủ 3 dòng chay, man, gym.
+    columns:
+      - name: plan_type
+        description: Chế độ ăn của gói.
+        tests:
+          - not_null
+          - unique
+          - accepted_values:
+              arguments:
+                values: [chay, man, gym]
+      - name: active_subscriptions
+        description: Số gói đang chạy (status = active).
+      - name: daily_meals_to_cook
+        description: Số suất Bếp cần nấu mỗi ngày cho gói đang chạy = active_subscriptions × 3 bữa.
+      - name: paid_subscriptions
+        description: Số gói đã thanh toán (active, paused, completed).
+      - name: renewed_subscriptions
+        description: Số gói là gia hạn của gói cũ (có renewed_from_id).
+      - name: renewal_rate_pct
+        description: Tỷ lệ gia hạn (%) = renewed_subscriptions / paid_subscriptions × 100. Tỷ lệ chung của cả 3 gói tính lại từ tổng hai cột, không lấy trung bình cột này.
+      - name: customers
+        description: Số khách khác nhau đã mua gói.
+      - name: revenue
+        description: Tổng giá các gói đã thanh toán (đồng).
+      - name: avg_revenue_per_customer
+        description: Doanh thu trung bình mỗi khách (đồng) = revenue / customers.
+      - name: estimated_clv
+        description: CLV ước tính (đồng) = avg_revenue_per_customer / (1 − tỷ lệ gia hạn). Giả định của nhóm, xem docs/DECISIONS.md.
+
+  - name: fct_kitchen_demand
+    description: Việc Bếp trung tâm cần biết. kind = suat_goi là số suất cần nấu mỗi ngày cho gói đang chạy; kind = sap_het là món lẻ tồn dưới 10.
+    columns:
+      - name: row_key
+        description: Khóa dòng = kind + mã món hoặc chế độ ăn.
+        tests: [not_null, unique]
+      - name: kind
+        description: suat_goi hoặc sap_het.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [suat_goi, sap_het]
+      - name: diet_type
+        description: Chế độ ăn (chay, man, gym).
+      - name: meal_id
+        description: Mã món với dòng sap_het, rỗng với dòng suat_goi.
+      - name: item_name
+        description: Tên gói hoặc tên món.
+      - name: quantity
+        description: Với suat_goi là số suất cần nấu mỗi ngày; với sap_het là số phần còn tồn.

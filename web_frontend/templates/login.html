@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Tài khoản | FITMEAL{% endblock %}
+{% block content %}
+<main class="container py-4">
+  <div id="guestView" class="row g-4 justify-content-center">
+    <div class="col-md-5 col-lg-4">
+      <form id="loginForm" class="card p-4">
+        <h1 class="h4 fw-bold mb-3">Đăng nhập</h1>
+        <label class="form-label" for="loginEmail">Email</label>
+        <input id="loginEmail" class="form-control mb-3" autocomplete="username" required>
+        <label class="form-label" for="loginPassword">Mật khẩu</label>
+        <input id="loginPassword" type="password" class="form-control mb-3" autocomplete="current-password" required>
+        <div class="text-danger small mb-2" id="loginMsg" role="alert"></div>
+        <button class="btn btn-leaf w-100">Đăng nhập</button>
+      </form>
+    </div>
+    <div class="col-md-7 col-lg-6">
+      <form id="registerForm" class="card p-4 scroll-mt">
+        <span id="register"></span>
+        <h2 class="h4 fw-bold mb-3">Đăng ký</h2>
+        <fieldset class="step">
+          <legend><span class="step-no" aria-hidden="true">1</span>Tài khoản</legend>
+          <label class="form-label" for="regName">Họ tên</label>
+          <input id="regName" class="form-control mb-2" maxlength="120" required>
+          <label class="form-label" for="regEmail">Email</label>
+          <input id="regEmail" type="email" class="form-control mb-2" autocomplete="username" required>
+          <label class="form-label" for="regPassword">Mật khẩu (ít nhất 8 ký tự)</label>
+          <input id="regPassword" type="password" class="form-control mb-2" minlength="8" maxlength="72" autocomplete="new-password" required>
+          <label class="form-label" for="regPhone">Số điện thoại</label>
+          <input id="regPhone" type="tel" class="form-control mb-2" maxlength="20">
+          <label class="form-label" for="regAddress">Địa chỉ</label>
+          <input id="regAddress" class="form-control mb-2" maxlength="300">
+        </fieldset>
+        <fieldset class="step" id="regProfile">
+          <legend><span class="step-no" aria-hidden="true">2</span>Chỉ số cơ thể</legend>
+        </fieldset>
+        <fieldset class="step" id="regAllergy">
+          <legend><span class="step-no" aria-hidden="true">3</span>Dị ứng thực phẩm</legend>
+        </fieldset>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="regConsent" required>
+          <label class="form-check-label small" for="regConsent">Tôi đồng ý với <a href="{{ base }}/policy#privacy">Chính sách quyền riêng tư</a></label>
+        </div>
+        <div class="text-danger small mb-2" id="registerMsg" role="alert"></div>
+        <button class="btn btn-leaf w-100" id="registerBtn">Tạo tài khoản</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="accountView" hidden>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div><h1 class="h4 fw-bold mb-0" id="accountName"></h1><div class="small text-muted" id="accountInfo"></div></div>
+      <div class="d-flex gap-2"><button class="btn btn-outline-secondary btn-sm" id="logout">Đăng xuất</button>
+        <button class="btn btn-outline-danger btn-sm" id="deleteAccount">Xóa tài khoản</button></div>
+    </div>
+    <section class="card p-3 mb-4" aria-labelledby="profileTitle">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <h2 class="h5 fw-bold mb-0" id="profileTitle">Chỉ số và nhu cầu dinh dưỡng</h2>
+        <button class="btn btn-outline-secondary btn-sm" id="editProfile" type="button">Sửa chỉ số</button>
+      </div>
+      <div id="profileView"></div>
+      <form id="profileForm" hidden></form>
+    </section>
+    <h2 class="h5 fw-bold mb-2">Gói ăn</h2>
+    <div id="mySubscriptions" class="mb-4"></div>
+    <h2 class="h5 fw-bold mb-2">Đơn hàng của tôi</h2>
+    <div id="myOrders"></div>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}/static/js/login.js"></script>{% endblock %}

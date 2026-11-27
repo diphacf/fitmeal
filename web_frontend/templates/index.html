@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="container py-4">
+  <section class="hero mb-4" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <h1 id="heroTitle">Khẩu phần đúng với cơ thể bạn.</h1>
+      <p>FITMEAL tính calo, đạm, tinh bột, xơ, béo theo chiều cao, cân nặng, tuổi và mức vận động của bạn, rồi chia vào từng bữa.</p>
+      <div class="hero-actions">
+        <a href="{{ base }}/login#register" class="btn btn-leaf btn-lg" id="heroCta">Tính khẩu phần của bạn</a>
+        <a href="#menu" class="btn btn-outline-secondary btn-lg">Xem thực đơn</a>
+      </div>
+    </div>
+
+    <figure class="tray-demo" aria-labelledby="trayCaption">
+      <div class="seg tray-goal" role="radiogroup" aria-label="Mục tiêu trong ví dụ">
+        <label><input type="radio" name="heroGoal" value="cutting"><span>Cutting</span></label>
+        <label><input type="radio" name="heroGoal" value="keep_fit" checked><span>Keep Fit</span></label>
+        <label><input type="radio" name="heroGoal" value="bulking"><span>Bulking</span></label>
+      </div>
+      <div class="tray" id="tray">
+        <div class="tray-row">
+          <div class="well" data-key="protein">
+            <div class="well-food"><img src="{{ base }}/static/img/trung-luoc.jpg" alt="Trứng gà luộc bổ đôi"></div>
+            <div class="well-tag"><span>Đạm</span><b data-num>45 g</b></div>
+          </div>
+          <div class="well" data-key="carbs">
+            <div class="well-food"><img src="{{ base }}/static/img/ngan-tinh-bot.jpg" alt="Cơm trộn khoai lang" loading="lazy"></div>
+            <div class="well-tag"><span>Tinh bột</span><b data-num>96 g</b></div>
+          </div>
+        </div>
+        <div class="tray-row tray-row-low">
+          <div class="well" data-key="fiber">
+            <div class="well-food"><img src="{{ base }}/static/img/ngan-rau.jpg" alt="Bông cải xanh hấp" loading="lazy"></div>
+            <div class="well-tag"><span>Xơ</span><b data-num>≈11 g</b></div>
+          </div>
+          <div class="well" data-key="fat">
+            <div class="well-food"><img src="{{ base }}/static/img/ngan-beo.jpg" alt="Dầu olive" loading="lazy"></div>
+            <div class="well-tag"><span>Béo</span><b data-num>27 g</b></div>
+          </div>
+        </div>
+      </div>
+      <figcaption id="trayCaption"><b class="tray-kcal" id="trayKcal">804 kcal</b> bữa trưa · Ví dụ: nam 70 kg, 175 cm, 25 tuổi, làm văn phòng</figcaption>
+      <dl class="hero-plans">
+        <div><dt>Gói Chay</dt><dd>140.000&nbsp;₫<small>/ngày</small></dd></div>
+        <div><dt>Gói Mặn</dt><dd>155.000&nbsp;₫<small>/ngày</small></dd></div>
+        <div><dt>Gói Gym</dt><dd>185.000&nbsp;₫<small>/ngày</small></dd></div>
+      </dl>
+      <p class="hero-note">Giá khẩu phần chuẩn, 3 bữa mỗi ngày, miễn phí giao. Giá gói của bạn tính lại theo nhu cầu calo.</p>
+    </figure>
+  </section>
+
+  <section id="menu">
+    <form class="filters mb-3" id="filters" role="search" aria-label="Lọc thực đơn">
+      <div class="filters-row">
+        <input id="search" type="search" class="form-control filters-search" placeholder="Tìm món hoặc nguyên liệu: ức gà, cá hồi, nấm..." aria-label="Tìm món ăn">
+        <div class="seg" id="fDiet" role="radiogroup" aria-label="Chế độ ăn">
+          <label><input type="radio" name="diet" value="" checked><span>Tất cả</span></label>
+          <label><input type="radio" name="diet" value="chay"><span>Chay</span></label>
+          <label><input type="radio" name="diet" value="man"><span>Mặn</span></label>
+          <label><input type="radio" name="diet" value="gym"><span>Gym</span></label>
+        </div>
+      </div>
+      <div class="filters-row">
+        <select id="fType" class="form-select" aria-label="Loại món">
+          <option value="">Mọi loại món</option>
+          <option>Gà</option><option>Bò</option><option>Cá</option><option>Heo</option>
+          <option>Chay</option><option>Salad</option><option>Món kèm</option>
+        </select>
+        <select id="fKcal" class="form-select" aria-label="Mức calo">
+          <option value="">Mọi mức calo</option>
+          <option value="-449">Dưới 450 kcal</option>
+          <option value="450-550">450–550 kcal</option>
+          <option value="551-">Trên 550 kcal</option>
+        </select>
+        <select id="sort" class="form-select" aria-label="Sắp xếp">
+          <option value="">Sắp xếp: mặc định</option>
+          <option value="price_asc">Giá thấp đến cao</option>
+          <option value="price_desc">Giá cao đến thấp</option>
+          <option value="protein_desc">Protein cao nhất</option>
+          <option value="calories_asc">Calo thấp nhất</option>
+          <option value="rating_desc">Đánh giá cao nhất</option>
+          <option value="best_selling">Bán chạy nhất</option>
+        </select>
+      </div>
+      <div class="filters-meta">
+        <span id="resultInfo" aria-live="polite"></span>
+        <button type="reset" class="btn btn-link btn-sm p-0" id="fReset" hidden>Xóa bộ lọc</button>
+      </div>
+    </form>
+    <div class="row g-3" id="grid"></div>
+  </section>
+</main>
+
+<div class="modal fade" id="dishModal" tabindex="-1" aria-labelledby="dmTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h4" id="dmTitle"></h2>
+      <button class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+    <div class="modal-body"><div class="row g-3">
+      <div class="col-md-6">
+        <div class="ph rounded overflow-hidden" id="dmImg"></div>
+        <div class="mt-2 d-flex flex-wrap gap-2 align-items-center" id="dmMeta"></div>
+        <p class="small text-muted mt-2 mb-1" id="dmDesc"></p>
+        <p class="small mb-0" id="dmMacros"></p>
+        <a class="small" id="dmLink" href="#">Xem đánh giá của khách</a>
+      </div>
+      <div class="col-md-6">
+        <div class="fw-bold mb-1">Nguyên liệu</div>
+        <table class="table table-sm"><thead><tr><th>Thành phần</th><th class="text-end">Gam</th><th class="text-end">Kcal</th></tr></thead>
+          <tbody id="dmIng"></tbody></table>
+        <div id="dmAlert"></div>
+        <div id="dmPortion"></div>
+        <div class="fw-bold mb-1">Tùy chọn</div>
+        <div class="mb-2"><label class="form-label small mb-1" for="optSauce">Sốt</label>
+          <select class="form-select" id="optSauce"><option>Sốt chung với cơm</option><option>Sốt riêng (hộp nhỏ)</option></select></div>
+        <div class="mb-2"><label class="form-label small mb-1" for="optSpicy">Độ cay</label>
+          <select class="form-select" id="optSpicy"><option>Không cay</option><option>Cay vừa</option><option>Rất cay</option></select></div>
+        <div class="mb-2"><label class="form-label small mb-1" for="optNote">Ghi chú</label>
+          <textarea class="form-control" id="optNote" rows="2" maxlength="120" placeholder="Ví dụ: ít cơm, không hành"></textarea></div>
+      </div>
+    </div></div>
+    <div class="modal-footer"><div class="me-auto fw-bold" id="dmPrice"></div><button class="btn btn-leaf" id="dmAdd">Thêm vào giỏ</button></div>
+  </div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}/static/js/home.js"></script>{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Chi tiết món | FITMEAL{% endblock %}
+{% block content %}
+<main class="container py-4">
+  <section class="row g-4 mb-4" id="mealDetail" data-meal-id="{{ meal_id }}" aria-live="polite">
+    <div class="col-12"><h1 class="h2 mb-1">Chi tiết món</h1><p class="text-muted mb-0">Đang tải món...</p></div>
+  </section>
+  <section class="row g-4">
+    <div class="col-lg-5">
+      <form id="reviewForm" class="card p-3">
+        <h2 class="h3">Viết đánh giá</h2>
+        <p class="small text-muted">Chỉ khách đã mua món này (đơn đã thanh toán) mới đánh giá được.</p>
+        <label class="form-label" for="rating">Chấm điểm</label>
+        <select class="form-select mb-2" id="rating">
+          <option value="5">★★★★★ Rất ngon</option><option value="4">★★★★ Ngon</option>
+          <option value="3">★★★ Tạm được</option><option value="2">★★ Chưa ngon</option><option value="1">★ Không hài lòng</option>
+        </select>
+        <label class="form-label" for="comment">Nhận xét</label>
+        <textarea class="form-control mb-2" id="comment" rows="3" maxlength="1000" required></textarea>
+        <button class="btn btn-leaf" type="submit">Gửi đánh giá</button>
+        <div class="small mt-2" id="reviewMsg" role="status"></div>
+      </form>
+    </div>
+    <div class="col-lg-7">
+      <h2 class="h3">Đánh giá của khách <span class="fw-normal" id="reviewSummary"></span></h2>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}/static/js/meal.js"></script>{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Liên hệ | FITMEAL{% endblock %}
+{% block content %}
+<main class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <h1 class="h3 fw-bold">Liên hệ FITMEAL</h1>
+      <p class="text-muted">Cần tư vấn chế độ ăn hoặc góp ý về món? Để lại lời nhắn, FITMEAL sẽ liên hệ lại qua email hoặc điện thoại.</p>
+      <p class="small mb-2">{{ kitchen_address }}</p>
+      <p class="small mb-2">Email: <a href="mailto:{{ contact_email }}">{{ contact_email }}</a><br>Điện thoại: <a href="tel:{{ contact_phone }}">{{ contact_phone }}</a></p>
+      <iframe title="Bản đồ Bếp trung tâm FITMEAL" class="w-100 rounded" height="300" style="border:0" loading="lazy"
+        src="{{ maps_embed_url }}"></iframe>
+    </div>
+    <div class="col-lg-6">
+      <form id="feedbackForm" class="card p-4">
+        <h2 class="h5 fw-bold">Gửi phản hồi</h2>
+        <label class="form-label" for="fbName">Họ tên</label><input id="fbName" class="form-control mb-2" maxlength="120" required>
+        <label class="form-label" for="fbEmail">Email</label><input id="fbEmail" type="email" class="form-control mb-2" required>
+        <label class="form-label" for="fbPhone">Số điện thoại</label><input id="fbPhone" type="tel" class="form-control mb-2" maxlength="20">
+        <label class="form-label" for="fbSubject">Chủ đề</label><input id="fbSubject" class="form-control mb-2" maxlength="200" required>
+        <label class="form-label" for="fbMessage">Nội dung</label><textarea id="fbMessage" class="form-control mb-3" rows="5" maxlength="2000" required></textarea>
+        <button class="btn btn-leaf w-100" type="submit">Gửi lời nhắn</button>
+        <div class="small mt-2" id="feedbackMsg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</main>
+{% endblock %}
+{% block footer_map %}{% endblock %}
+{% block scripts %}<script src="{{ base }}/static/js/contact.js"></script>{% endblock %}

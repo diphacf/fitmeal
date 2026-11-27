@@ -1,0 +1,780 @@
+[
+  {
+    "id": 1,
+    "name": "Ức gà áp chảo sốt tiêu chanh",
+    "diet_type": "gym",
+    "meal_type": "retail",
+    "old_price": 75000,
+    "new_price": 65000,
+    "cogs_estimate": 27950,
+    "calories": 451,
+    "protein_g": 42,
+    "carbs_g": 52,
+    "fat_g": 9,
+    "image_url": "/static/img/uc-ga-ap-chao.jpg",
+    "description": "Ức gà áp chảo ít dầu, sốt tiêu chanh, cơm gạo lứt đen, bông cải, nấm, bắp.",
+    "stock": 55,
+    "category": "Gà",
+    "ingredients": [
+      [
+        "Ức gà",
+        150,
+        165
+      ],
+      [
+        "Gạo lứt đen",
+        120,
+        150
+      ],
+      [
+        "Bông cải xanh",
+        80,
+        27
+      ],
+      [
+        "Nấm",
+        60,
+        13
+      ],
+      [
+        "Bắp ngọt",
+        40,
+        35
+      ],
+      [
+        "Cà chua bi",
+        40,
+        7
+      ],
+      [
+        "Dầu olive",
+        5,
+        44
+      ],
+      [
+        "Sốt tiêu chanh",
+        15,
+        10
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Bò xào nấm ít dầu",
+    "diet_type": "gym",
+    "meal_type": "retail",
+    "old_price": 80000,
+    "new_price": 69000,
+    "cogs_estimate": 29670,
+    "calories": 532,
+    "protein_g": 36,
+    "carbs_g": 52,
+    "fat_g": 18,
+    "image_url": "/static/img/bo-xao-nam.jpg",
+    "description": "Bò xào nấm và ớt chuông ít dầu, rau xào, cơm trắng, đậu Hà Lan.",
+    "stock": 80,
+    "category": "Bò",
+    "ingredients": [
+      [
+        "Thịt bò",
+        140,
+        210
+      ],
+      [
+        "Cơm trắng",
+        150,
+        195
+      ],
+      [
+        "Nấm",
+        80,
+        18
+      ],
+      [
+        "Ớt chuông",
+        60,
+        18
+      ],
+      [
+        "Rau xanh xào",
+        100,
+        30
+      ],
+      [
+        "Đậu Hà Lan",
+        20,
+        16
+      ],
+      [
+        "Dầu ăn",
+        5,
+        45
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Gà nướng thảo mộc",
+    "diet_type": "gym",
+    "meal_type": "retail",
+    "old_price": 75000,
+    "new_price": 65000,
+    "cogs_estimate": 27950,
+    "calories": 448,
+    "protein_g": 38,
+    "carbs_g": 34,
+    "fat_g": 17,
+    "image_url": "/static/img/ga-nuong-thao-moc.jpg",
+    "description": "Gà nướng thảo mộc, khoai tây nướng, salad và sốt sữa chua không đường.",
+    "stock": 104,
+    "category": "Gà",
+    "ingredients": [
+      [
+        "Thịt gà",
+        150,
+        200
+      ],
+      [
+        "Khoai tây nướng",
+        150,
+        130
+      ],
+      [
+        "Xà lách",
+        60,
+        9
+      ],
+      [
+        "Cà chua bi",
+        50,
+        9
+      ],
+      [
+        "Sữa chua không đường",
+        40,
+        25
+      ],
+      [
+        "Dầu olive",
+        8,
+        70
+      ],
+      [
+        "Thảo mộc",
+        3,
+        5
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Trứng luộc (2 quả)",
+    "diet_type": "gym",
+    "meal_type": "retail",
+    "old_price": 18000,
+    "new_price": 15000,
+    "cogs_estimate": 6450,
+    "calories": 155,
+    "protein_g": 13,
+    "carbs_g": 1,
+    "fat_g": 11,
+    "image_url": "/static/img/trung-luoc.jpg",
+    "description": "Trứng gà luộc lòng đào, ăn kèm thêm đạm.",
+    "stock": 105,
+    "category": "Món kèm",
+    "ingredients": [
+      [
+        "Trứng gà",
+        110,
+        155
+      ],
+      [
+        "Muối",
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Khoai lang nướng",
+    "diet_type": "chay",
+    "meal_type": "retail",
+    "old_price": 23000,
+    "new_price": 20000,
+    "cogs_estimate": 7200,
+    "calories": 130,
+    "protein_g": 2,
+    "carbs_g": 30,
+    "fat_g": 0,
+    "image_url": "/static/img/khoai-lang.jpg",
+    "description": "Khoai lang nướng, nguồn tinh bột chậm, ăn kèm bữa chính.",
+    "stock": 122,
+    "category": "Món kèm",
+    "ingredients": [
+      [
+        "Khoai lang",
+        150,
+        130
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Rau củ luộc",
+    "diet_type": "chay",
+    "meal_type": "retail",
+    "old_price": 29000,
+    "new_price": 25000,
+    "cogs_estimate": 9000,
+    "calories": 81,
+    "protein_g": 4,
+    "carbs_g": 15,
+    "fat_g": 1,
+    "image_url": "/static/img/rau-cu-luoc.jpg",
+    "description": "Rau củ luộc: cải, cà rốt, bông cải, su su.",
+    "stock": 150,
+    "category": "Món kèm",
+    "ingredients": [
+      [
+        "Cải ngọt",
+        80,
+        12
+      ],
+      [
+        "Cà rốt",
+        70,
+        29
+      ],
+      [
+        "Bông cải xanh",
+        60,
+        20
+      ],
+      [
+        "Su su",
+        60,
+        12
+      ],
+      [
+        "Bông cải trắng",
+        30,
+        8
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Cơm gà nướng mật ong",
+    "diet_type": "man",
+    "meal_type": "retail",
+    "old_price": 68000,
+    "new_price": 59000,
+    "cogs_estimate": 24190,
+    "calories": 442,
+    "protein_g": 36,
+    "carbs_g": 50,
+    "fat_g": 10,
+    "image_url": "/static/img/com-ga-mat-ong.jpg",
+    "description": "Đùi gà nướng mật ong, cơm gạo lứt, bông cải hấp.",
+    "stock": 53,
+    "category": "Gà",
+    "ingredients": [
+      [
+        "Ức gà",
+        150,
+        165
+      ],
+      [
+        "Gạo lứt",
+        120,
+        150
+      ],
+      [
+        "Bông cải",
+        80,
+        27
+      ],
+      [
+        "Mật ong",
+        10,
+        30
+      ],
+      [
+        "Dầu olive",
+        8,
+        70
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Cơm bò xào hành tây",
+    "diet_type": "man",
+    "meal_type": "retail",
+    "old_price": 80000,
+    "new_price": 69000,
+    "cogs_estimate": 28290,
+    "calories": 567,
+    "protein_g": 32,
+    "carbs_g": 50,
+    "fat_g": 24,
+    "image_url": "/static/img/com-bo-hanh-tay.jpg",
+    "description": "Thịt bò xào hành tây, cơm trắng, dưa leo.",
+    "stock": 6,
+    "category": "Bò",
+    "ingredients": [
+      [
+        "Thịt bò",
+        140,
+        250
+      ],
+      [
+        "Cơm trắng",
+        150,
+        195
+      ],
+      [
+        "Hành tây",
+        60,
+        24
+      ],
+      [
+        "Dưa leo",
+        50,
+        8
+      ],
+      [
+        "Dầu ăn",
+        10,
+        90
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Cơm cá hồi áp chảo",
+    "diet_type": "gym",
+    "meal_type": "retail",
+    "old_price": 103000,
+    "new_price": 89000,
+    "cogs_estimate": 38270,
+    "calories": 640,
+    "protein_g": 33,
+    "carbs_g": 55,
+    "fat_g": 28,
+    "image_url": "/static/img/com-ca-hoi.jpg",
+    "description": "Cá hồi áp chảo, khoai lang nướng, măng tây.",
+    "stock": 0,
+    "category": "Cá",
+    "ingredients": [
+      [
+        "Cá hồi",
+        130,
+        270
+      ],
+      [
+        "Khoai lang",
+        150,
+        130
+      ],
+      [
+        "Măng tây",
+        80,
+        16
+      ],
+      [
+        "Cơm gạo lứt",
+        100,
+        125
+      ],
+      [
+        "Dầu olive",
+        10,
+        99
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Cơm đậu hũ sốt cà",
+    "diet_type": "chay",
+    "meal_type": "retail",
+    "old_price": 57000,
+    "new_price": 49000,
+    "cogs_estimate": 17640,
+    "calories": 378,
+    "protein_g": 17,
+    "carbs_g": 50,
+    "fat_g": 12,
+    "image_url": "/static/img/com-dau-hu-sot-ca.jpg",
+    "description": "Đậu hũ non sốt cà chua, cơm gạo lứt, rau củ.",
+    "stock": 9,
+    "category": "Chay",
+    "ingredients": [
+      [
+        "Đậu hũ",
+        150,
+        120
+      ],
+      [
+        "Cà chua",
+        100,
+        18
+      ],
+      [
+        "Gạo lứt",
+        120,
+        150
+      ],
+      [
+        "Nấm",
+        80,
+        18
+      ],
+      [
+        "Dầu ăn",
+        8,
+        72
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Salad ức gà trứng",
+    "diet_type": "gym",
+    "meal_type": "retail",
+    "old_price": 68000,
+    "new_price": 59000,
+    "cogs_estimate": 25370,
+    "calories": 380,
+    "protein_g": 37,
+    "carbs_g": 9,
+    "fat_g": 21,
+    "image_url": "/static/img/salad-uc-ga-trung.jpg",
+    "description": "Rau xà lách, ức gà, trứng luộc, sốt mè rang.",
+    "stock": 111,
+    "category": "Salad",
+    "ingredients": [
+      [
+        "Ức gà",
+        120,
+        132
+      ],
+      [
+        "Xà lách",
+        100,
+        15
+      ],
+      [
+        "Trứng luộc",
+        55,
+        78
+      ],
+      [
+        "Cà chua bi",
+        60,
+        11
+      ],
+      [
+        "Sốt mè",
+        25,
+        144
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Cơm heo nướng sả",
+    "diet_type": "man",
+    "meal_type": "retail",
+    "old_price": 68000,
+    "new_price": 59000,
+    "cogs_estimate": 24190,
+    "calories": 580,
+    "protein_g": 27,
+    "carbs_g": 50,
+    "fat_g": 29,
+    "image_url": "/static/img/com-heo-nuong-sa.jpg",
+    "description": "Thịt heo nướng sả ớt, cơm trắng, dưa chua.",
+    "stock": 4,
+    "category": "Heo",
+    "ingredients": [
+      [
+        "Thịt heo",
+        130,
+        240
+      ],
+      [
+        "Cơm trắng",
+        150,
+        195
+      ],
+      [
+        "Dưa chua",
+        50,
+        10
+      ],
+      [
+        "Sả ớt",
+        10,
+        8
+      ],
+      [
+        "Dầu ăn",
+        14,
+        127
+      ]
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Cơm tôm rim lá chanh",
+    "diet_type": "man",
+    "meal_type": "retail",
+    "old_price": 87000,
+    "new_price": 75000,
+    "cogs_estimate": 30750,
+    "calories": 471,
+    "protein_g": 30,
+    "carbs_g": 50,
+    "fat_g": 16,
+    "image_url": "/static/img/com-tom-rim.jpg",
+    "description": "Tôm rim lá chanh, cơm gạo lứt, su su luộc.",
+    "stock": 140,
+    "category": "Cá",
+    "ingredients": [
+      [
+        "Tôm",
+        140,
+        120
+      ],
+      [
+        "Gạo lứt",
+        120,
+        150
+      ],
+      [
+        "Su su",
+        100,
+        19
+      ],
+      [
+        "Lá chanh",
+        5,
+        2
+      ],
+      [
+        "Dầu ăn",
+        20,
+        180
+      ]
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Salad đậu gà hummus",
+    "diet_type": "chay",
+    "meal_type": "retail",
+    "old_price": 66000,
+    "new_price": 57000,
+    "cogs_estimate": 20520,
+    "calories": 410,
+    "protein_g": 17,
+    "carbs_g": 50,
+    "fat_g": 16,
+    "image_url": "/static/img/salad-dau-ga-hummus.jpg",
+    "description": "Đậu gà, rau củ nướng, hummus, bánh mì pita.",
+    "stock": 113,
+    "category": "Chay",
+    "ingredients": [
+      [
+        "Đậu gà",
+        120,
+        200
+      ],
+      [
+        "Hummus",
+        40,
+        80
+      ],
+      [
+        "Bí ngòi",
+        80,
+        14
+      ],
+      [
+        "Pita",
+        30,
+        80
+      ],
+      [
+        "Dầu olive",
+        4,
+        36
+      ]
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Gói Chay 7 ngày",
+    "diet_type": "chay",
+    "meal_type": "subscription",
+    "old_price": 1050000,
+    "new_price": 980000,
+    "cogs_estimate": 352800,
+    "calories": 1500,
+    "protein_g": 75,
+    "carbs_g": 200,
+    "fat_g": 40,
+    "image_url": "/static/img/salad-dau-ga-hummus.jpg",
+    "description": "3 bữa mỗi ngày trong 7 ngày. Đạm thực vật, nấm, đậu và rau củ theo mùa.",
+    "stock": 999,
+    "category": "Gói",
+    "ingredients": null
+  },
+  {
+    "id": 16,
+    "name": "Gói Chay 14 ngày",
+    "diet_type": "chay",
+    "meal_type": "subscription",
+    "old_price": 2100000,
+    "new_price": 1960000,
+    "cogs_estimate": 705600,
+    "calories": 1500,
+    "protein_g": 75,
+    "carbs_g": 200,
+    "fat_g": 40,
+    "image_url": "/static/img/salad-dau-ga-hummus.jpg",
+    "description": "3 bữa mỗi ngày trong 14 ngày. Đạm thực vật, nấm, đậu và rau củ theo mùa.",
+    "stock": 999,
+    "category": "Gói",
+    "ingredients": null
+  },
+  {
+    "id": 17,
+    "name": "Gói Chay 30 ngày",
+    "diet_type": "chay",
+    "meal_type": "subscription",
+    "old_price": 4500000,
+    "new_price": 4200000,
+    "cogs_estimate": 1512000,
+    "calories": 1500,
+    "protein_g": 75,
+    "carbs_g": 200,
+    "fat_g": 40,
+    "image_url": "/static/img/salad-dau-ga-hummus.jpg",
+    "description": "3 bữa mỗi ngày trong 30 ngày. Đạm thực vật, nấm, đậu và rau củ theo mùa.",
+    "stock": 999,
+    "category": "Gói",
+    "ingredients": null
+  },
+  {
+    "id": 18,
+    "name": "Gói Mặn cân bằng 7 ngày",
+    "diet_type": "man",
+    "meal_type": "subscription",
+    "old_price": 1155000,
+    "new_price": 1085000,
+    "cogs_estimate": 444850,
+    "calories": 1800,
+    "protein_g": 95,
+    "carbs_g": 210,
+    "fat_g": 50,
+    "image_url": "/static/img/com-ga-mat-ong.jpg",
+    "description": "3 bữa mỗi ngày trong 7 ngày. Thịt, cá, gia cầm đa dạng, calo tiêu chuẩn.",
+    "stock": 999,
+    "category": "Gói",
+    "ingredients": null
+  },
+  {
+    "id": 19,
+    "name": "Gói Mặn cân bằng 14 ngày",
+    "diet_type": "man",
+    "meal_type": "subscription",
+    "old_price": 2310000,
+    "new_price": 2170000,
+    "cogs_estimate": 889700,
+    "calories": 1800,
+    "protein_g": 95,
+    "carbs_g": 210,
+    "fat_g": 50,
+    "image_url": "/static/img/com-ga-mat-ong.jpg",
+    "description": "3 bữa mỗi ngày trong 14 ngày. Thịt, cá, gia cầm đa dạng, calo tiêu chuẩn.",
+    "stock": 999,
+    "category": "Gói",
+    "ingredients": null
+  },
+  {
+    "id": 20,
+    "name": "Gói Mặn cân bằng 30 ngày",
+    "diet_type": "man",
+    "meal_type": "subscription",
+    "old_price": 4950000,
+    "new_price": 4650000,
+    "cogs_estimate": 1906500,
+    "calories": 1800,
+    "protein_g": 95,
+    "carbs_g": 210,
+    "fat_g": 50,
+    "image_url": "/static/img/com-ga-mat-ong.jpg",
+    "description": "3 bữa mỗi ngày trong 30 ngày. Thịt, cá, gia cầm đa dạng, calo tiêu chuẩn.",
+    "stock": 999,
+    "category": "Gói",
+    "ingredients": null
+  },
+  {
+    "id": 21,
+    "name": "Gói Gym 7 ngày",
+    "diet_type": "gym",
+    "meal_type": "subscription",
+    "old_price": 1365000,
+    "new_price": 1295000,
+    "cogs_estimate": 556850,
+    "calories": 2100,
+    "protein_g": 140,
+    "carbs_g": 200,
+    "fat_g": 55,
+    "image_url": "/static/img/com-ca-hoi.jpg",
+    "description": "3 bữa mỗi ngày trong 7 ngày. Bò, cá hồi, ức gà và tinh bột hấp thụ chậm.",
+    "stock": 999,
+    "category": "Gói",
+    "ingredients": null
+  },
+  {
+    "id": 22,
+    "name": "Gói Gym 14 ngày",
+    "diet_type": "gym",
+    "meal_type": "subscription",
+    "old_price": 2730000,
+    "new_price": 2590000,
+    "cogs_estimate": 1113700,
+    "calories": 2100,
+    "protein_g": 140,
+    "carbs_g": 200,
+    "fat_g": 55,
+    "image_url": "/static/img/com-ca-hoi.jpg",
+    "description": "3 bữa mỗi ngày trong 14 ngày. Bò, cá hồi, ức gà và tinh bột hấp thụ chậm.",
+    "stock": 999,
+    "category": "Gói",
+    "ingredients": null
+  },
+  {
+    "id": 23,
+    "name": "Gói Gym 30 ngày",
+    "diet_type": "gym",
+    "meal_type": "subscription",
+    "old_price": 5850000,
+    "new_price": 5550000,
+    "cogs_estimate": 2386500,
+    "calories": 2100,
+    "protein_g": 140,
+    "carbs_g": 200,
+    "fat_g": 55,
+    "image_url": "/static/img/com-ca-hoi.jpg",
+    "description": "3 bữa mỗi ngày trong 30 ngày. Bò, cá hồi, ức gà và tinh bột hấp thụ chậm.",
+    "stock": 999,
+    "category": "Gói",
+    "ingredients": null
+  }
+]

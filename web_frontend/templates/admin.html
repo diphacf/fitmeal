@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Quản trị | FITMEAL{% endblock %}
+{% block content %}
+<main class="container py-4">
+  <h1 class="h4 fw-bold mb-3">Quản trị</h1>
+  <ul class="nav nav-pills mb-3 flex-wrap gap-1" id="adminTabs">
+    <li class="nav-item"><button class="chip on" data-tab="overview">Tổng quan</button></li>
+    <li class="nav-item"><button class="chip" data-tab="orders">Đơn hàng</button></li>
+    <li class="nav-item"><button class="chip" data-tab="meals">Món ăn</button></li>
+    <li class="nav-item"><button class="chip" data-tab="subscriptions">Gói ăn</button></li>
+    <li class="nav-item"><button class="chip" data-tab="customers">Khách hàng</button></li>
+    <li class="nav-item"><button class="chip" data-tab="feedbacks">Phản hồi</button></li>
+    <li class="nav-item"><button class="chip" data-tab="batch">Truy xuất lô</button></li>
+  </ul>
+  <div class="alert alert-danger d-none" id="adminError" role="alert"></div>
+
+  <section data-panel="overview">
+    <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">
+      <h2 class="h3 mb-0">Theo dõi kinh doanh</h2>
+      <div class="small text-muted"><span id="dashUpdated"></span> <button class="btn btn-link btn-sm p-0 ms-2" id="dashReload" type="button">Tải lại</button></div>
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-6 col-xl-3"><div class="card kpi p-3 h-100"><div class="kpi-label">Doanh thu tháng này</div><div class="kpi-value" id="revMonth">–</div><div class="kpi-sub" id="revMonthSub"></div></div></div>
+      <div class="col-6 col-xl-3"><div class="card kpi p-3 h-100"><div class="kpi-label">Doanh thu hôm nay</div><div class="kpi-value" id="revDay">–</div><div class="kpi-sub" id="revDaySub"></div></div></div>
+      <div class="col-6 col-xl-3"><div class="card kpi p-3 h-100"><div class="kpi-label">Giá trị đơn trung bình</div><div class="kpi-value" id="aovMonth">–</div><div class="kpi-sub" id="aovMonthSub"></div></div></div>
+      <div class="col-6 col-xl-3"><div class="card kpi p-3 h-100"><div class="kpi-label">Tỷ trọng gói định kỳ</div><div class="kpi-value" id="subShare">–</div><div class="kpi-sub" id="subShareSub"></div></div></div>
+      <div class="col-6 col-xl-3"><div class="card kpi p-3 h-100"><div class="kpi-label">Đơn hôm nay</div><div class="kpi-value" id="cntDay">–</div><div class="kpi-sub" id="cntDaySub"></div></div></div>
+      <div class="col-6 col-xl-3"><div class="card kpi p-3 h-100"><div class="kpi-label">Đơn chưa giao xong</div><div class="kpi-value" id="cntOpen">–</div><div class="kpi-sub" id="cntOpenSub"></div></div></div>
+      <div class="col-6 col-xl-3"><div class="card kpi p-3 h-100"><div class="kpi-label">Gói đang chạy</div><div class="kpi-value" id="cntSubs">–</div><div class="kpi-sub" id="cntSubsSub"></div></div></div>
+      <div class="col-6 col-xl-3"><div class="card kpi p-3 h-100"><div class="kpi-label">Phản hồi mới</div><div class="kpi-value" id="cntFeedback">–</div><div class="kpi-sub" id="cntFeedbackSub"></div></div></div>
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-lg-8"><div class="card p-3 h-100"><h2 class="chart-title">Doanh thu theo tháng: thực tế và kế hoạch</h2><div class="chart-box" style="height:280px"><canvas id="chRevenue" role="img" aria-label="Biểu đồ cột doanh thu thực tế theo tháng, đường kế hoạch Bảng 7.3"></canvas></div><p class="chart-note">Các tháng đã kết thúc, đơn đã thanh toán, không gồm phí giao. Đường vàng: kế hoạch Bảng 7.3.</p></div></div>
+      <div class="col-lg-4"><div class="card p-3 h-100"><h2 class="chart-title">Doanh thu theo chế độ ăn</h2><div class="chart-box" style="height:280px"><canvas id="chDiet" role="img" aria-label="Biểu đồ tròn doanh thu theo chế độ ăn"></canvas></div></div></div>
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-lg-6"><div class="card p-3 h-100"><h2 class="chart-title">Cơ cấu doanh thu: gói định kỳ và món lẻ</h2><div class="chart-box" style="height:260px"><canvas id="chMix" role="img" aria-label="Biểu đồ cột chồng tỷ trọng gói định kỳ và món lẻ theo tháng"></canvas></div><p class="chart-note">Nét đứt: mục tiêu 60% doanh thu từ gói định kỳ.</p></div></div>
+      <div class="col-lg-6"><div class="card p-3 h-100"><h2 class="chart-title">Lãi gộp và số đơn theo tháng</h2><div class="chart-box" style="height:260px"><canvas id="chProfit" role="img" aria-label="Biểu đồ lãi gộp và số đơn đã thanh toán theo tháng"></canvas></div><p class="chart-note">Lãi gộp = doanh thu trừ giá vốn món.</p></div></div>
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-lg-6"><div class="card p-3 h-100"><h2 class="chart-title">Món lẻ bán chạy</h2><div class="chart-box" style="height:300px"><canvas id="chTop" role="img" aria-label="Biểu đồ thanh ngang số phần đã bán của món lẻ bán chạy"></canvas></div></div></div>
+      <div class="col-lg-3"><div class="card p-3 h-100"><h2 class="chart-title">Doanh thu theo kênh</h2><div class="chart-box" style="height:300px"><canvas id="chChannel" role="img" aria-label="Biểu đồ doanh thu theo kênh bán"></canvas></div></div></div>
+      <div class="col-lg-3"><div class="card p-3 h-100"><h2 class="chart-title">Gói định kỳ</h2><div class="chart-box" style="height:230px"><canvas id="chPlans" role="img" aria-label="Biểu đồ số gói đang chạy và tỷ lệ gia hạn theo gói"></canvas></div><p class="chart-note"><span id="planNote"></span></p></div></div>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-lg-4"><div class="card p-3 h-100"><h2 class="chart-title">Vận hành</h2><div id="orderStatus" class="mb-3"></div><h3 class="h6 fw-bold mb-2">Món sắp hết (tồn dưới 10)</h3><div id="lowStock" class="small"></div></div></div>
+      <div class="col-lg-8"><div class="card p-3 h-100">
+        <div class="d-flex justify-content-between mb-2"><div class="fw-bold">Trợ lý phân tích kinh doanh</div><span class="small text-muted">{% if ai_mode == "claude" %}Claude trả lời{% elif ai_mode == "tools" %}Câu hỏi có sẵn, miễn phí{% else %}Đang tắt{% endif %}</span></div>
+        <div id="aiOff" class="alert alert-warning d-none mb-0">Trợ lý phân tích đang tắt ở bản này. Chạy web trên máy nhóm với AI_MODE=tools hoặc claude để dùng.</div>
+        <div id="aiOn">
+          <div class="d-flex flex-wrap gap-2 mb-2" id="presets">
+            <button class="chip" data-preset="financial_overview">Lộ trình hòa vốn, tỷ trọng 60/40</button>
+            <button class="chip" data-preset="plan_vs_actual">So sánh thực tế với Bảng 7.3</button>
+            <button class="chip" data-preset="subscription_metrics">Tỷ lệ gia hạn và CLV</button>
+            <button class="chip" data-preset="kitchen_prep">Dự báo bếp ngày mai</button>
+            <button class="chip" data-preset="product_performance">Món bán chạy và biên lãi</button>
+          </div>
+          <form id="aiAsk" class="d-none mb-2">
+            <label class="form-label small mb-1" for="aiPrompt">Câu hỏi khác (Claude trả lời, có tính phí API)</label>
+            <div class="d-flex gap-2"><textarea class="form-control form-control-sm" id="aiPrompt" rows="2" maxlength="2000"
+              placeholder="Ví dụ: Tháng nào biên lợi nhuận thấp nhất và vì sao?"></textarea>
+              <button class="btn btn-leaf btn-sm" type="submit">Hỏi</button></div>
+          </form>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="aiEmail">
+            <label class="form-check-label small" for="aiEmail">Gửi báo cáo phân tích (kèm biểu đồ và file CSV) qua Email tới Admin</label></div>
+          <input class="form-control form-control-sm mb-2" id="aiEmailTo" type="email" placeholder="Email nhận báo cáo (phải nằm trong danh sách được phép)" aria-label="Email nhận báo cáo">
+          <div id="aiOut" class="small text-muted" aria-live="polite">Chọn một câu hỏi nhanh để xem kết quả.</div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section data-panel="orders" hidden>
+    <div class="card p-3">
+      <div class="fw-bold mb-2">Đơn hàng</div>
+      <div class="admin-filters mb-3">
+          <input class="form-control" id="oSearch" type="search" placeholder="Tìm tên khách hoặc mã đơn" aria-label="Tìm đơn">
+          <select class="form-select" id="oPay" aria-label="Lọc thanh toán">
+            <option value="">Mọi trạng thái thanh toán</option><option value="pending">Chờ thanh toán</option>
+            <option value="paid">Đã thanh toán</option><option value="cancelled">Đã hủy</option>
+          </select>
+          <select class="form-select" id="oStatus" aria-label="Lọc bước xử lý"></select>
+      </div>
+      <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Mã</th><th>Khách</th><th>Ngày</th><th>Kênh</th>
+        <th class="text-end">Tổng</th><th>Thanh toán</th><th>Xử lý</th><th></th></tr></thead><tbody id="oBody"></tbody></table></div>
+      <div id="orderPager"></div>
+    </div>
+  </section>
+
+  <section data-panel="meals" hidden>
+    <form class="card p-3 mb-3" id="mealForm">
+      <div class="fw-bold mb-2" id="mealFormTitle">Thêm món mới</div>
+      <div class="row g-2">
+        <div class="col-md-4"><input class="form-control" name="name" placeholder="Tên món" aria-label="Tên món" required maxlength="200"></div>
+        <div class="col-6 col-md-2"><select class="form-select" name="diet_type" aria-label="Chế độ ăn"><option value="man">Mặn</option><option value="chay">Chay</option><option value="gym">Gym</option></select></div>
+        <div class="col-6 col-md-2"><input class="form-control" name="category" list="typeList" placeholder="Loại (Gà, Bò...)" aria-label="Loại" required maxlength="40"><datalist id="typeList"></datalist></div>
+        <div class="col-6 col-md-2"><input class="form-control" name="new_price" type="number" min="0" placeholder="Giá mới (đ)" aria-label="Giá mới" required></div>
+        <div class="col-6 col-md-2"><input class="form-control" name="old_price" type="number" min="0" placeholder="Giá cũ (đ)" aria-label="Giá cũ" required></div>
+        <div class="col-6 col-md-2"><input class="form-control" name="calories" type="number" min="0" placeholder="Kcal" aria-label="Kcal" required></div>
+        <div class="col-6 col-md-2"><input class="form-control" name="protein_g" type="number" min="0" placeholder="Protein (g)" aria-label="Protein" required></div>
+        <div class="col-6 col-md-2"><input class="form-control" name="carbs_g" type="number" min="0" placeholder="Carbs (g)" aria-label="Carbs" required></div>
+        <div class="col-6 col-md-2"><input class="form-control" name="fat_g" type="number" min="0" placeholder="Fat (g)" aria-label="Fat" required></div>
+        <div class="col-6 col-md-2"><input class="form-control" name="stock" type="number" min="0" placeholder="Tồn kho" aria-label="Tồn kho" required></div>
+        <div class="col-6 col-md-2"><input class="form-control" name="cogs_estimate" type="number" min="0" placeholder="Giá vốn (đ)" aria-label="Giá vốn" required></div>
+        <div class="col-md-6"><input class="form-control" name="image_url" placeholder="Link ảnh (vd /static/img/com-ca-hoi.jpg)" aria-label="Link ảnh" required maxlength="500"></div>
+        <div class="col-md-6"><input class="form-control" name="description" placeholder="Mô tả ngắn" aria-label="Mô tả" maxlength="1000"></div>
+        <div class="col-6 col-md-3"><button class="btn btn-leaf w-100" type="submit">Lưu món</button></div>
+        <div class="col-6 col-md-3"><button class="btn btn-outline-secondary w-100" type="reset" id="mealReset">Nhập món mới</button></div>
+      </div>
+    </form>
+    <div class="card p-3"><div class="table-responsive"><table class="table table-sm align-middle"><thead><tr><th>#</th><th>Tên</th><th>Chế độ</th>
+      <th class="text-end">Giá cũ</th><th class="text-end">Giá mới</th><th class="text-end">Tồn</th><th></th></tr></thead><tbody id="mealBody"></tbody></table></div></div>
+  </section>
+
+  <section data-panel="subscriptions" hidden><div class="card p-3"><div id="subTable"></div></div></section>
+  <section data-panel="customers" hidden><div class="card p-3"><div id="customerTable"></div></div></section>
+  <section data-panel="feedbacks" hidden><div class="card p-3"><div id="feedbackTable"></div></div></section>
+  <section data-panel="batch" hidden>
+    <form class="card p-3 mb-3" id="batchForm">
+      <div class="fw-bold mb-1">Truy xuất khách cùng lô chế biến</div>
+      <p class="small text-muted">Dùng khi có sự cố an toàn thực phẩm. Mã lô có dạng B261111-GYM (ngày nấu và chế độ ăn), xem ở chi tiết đơn.</p>
+      <div class="d-flex gap-2"><input class="form-control" id="batchCode" placeholder="B261111-GYM" maxlength="40" required aria-label="Mã lô">
+        <button class="btn btn-leaf" type="submit">Tìm</button></div>
+    </form>
+    <div class="card p-3"><div class="table-responsive" id="batchTable"><p class="text-muted mb-0">Nhập mã lô để tìm.</p></div></div>
+  </section>
+</main>
+
+<div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="omTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h4" id="omTitle"></h2>
+      <button class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+    <div class="modal-body" id="omBody"></div>
+    <div class="modal-footer"><button class="btn btn-leaf" id="omNext">Chuyển bước tiếp theo</button></div>
+  </div></div>
+</div>
+{% endblock %}
+{% block footer_map %}{% endblock %}
+{% block scripts %}<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ base }}/static/js/admin.js"></script>{% endblock %}

@@ -1,0 +1,40 @@
+# Nhóm Chung
+python-dotenv>=1.0.0
+requests>=2.31.0
+httpx>=0.27.0
+pydantic>=2.7.0
+pandas>=2.2.0
+Faker>=25.0.0
+
+# Nhóm Backend & Website
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+SQLAlchemy>=2.0.30
+psycopg2-binary>=2.9.9
+jinja2>=3.1.4
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+bcrypt>=4.0.1,<4.1  # passlib 1.7.4 lỗi với bcrypt mới hơn, xem docs/DECISIONS.md
+email-validator>=2.1.0  # pydantic EmailStr cần thư viện này
+qrcode[pil]>=7.4.2
+python-multipart>=0.0.9
+
+# Nhóm Data & AI (MCP)
+duckdb>=1.0.0
+dlt[duckdb,postgres,sql_database]>=0.5.0
+dbt-core>=1.8.0
+dbt-duckdb>=1.8.0
+dagster>=1.7.0
+dagster-webserver>=1.7.0
+dagster-dbt>=0.23.0
+mcp[cli]>=1.2.0,<2.0.0
+anthropic>=0.34.0
+
+# Dashboard theo dõi kinh doanh + email insight (chỉ chạy trên máy Admin, không deploy)
+streamlit>=1.50.0
+matplotlib>=3.8.0
+
+# Nhóm Kiểm thử
+pytest>=8.2.0
+pytest-asyncio>=0.23.0
+ruff>=0.4.0

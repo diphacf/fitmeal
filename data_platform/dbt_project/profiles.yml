@@ -1,0 +1,7 @@
+# Không có secret: DuckDB là file trên máy. Chạy từ thư mục này: dbt seed && dbt run && dbt test
+fitmeal:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH_FROM_DBT', '../../data/fitmeal_warehouse.duckdb') }}"

@@ -1,0 +1,28 @@
+# Render Blueprint: New → Blueprint → chọn repo. DATABASE_URL (chuỗi Neon) tự dán trên dashboard.
+services:
+  - type: web
+    name: fitmeal
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: pip install -r requirements-web.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT --forwarded-allow-ips '*'
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: PAYMENT_WEBHOOK_SECRET
+        generateValue: true
+      - key: AI_MODE
+        value: "tools"
+      - key: DUCKDB_AI_PATH
+        value: ./deploy/fitmeal_ai_marts.duckdb
+      - key: PLATFORM_FEE_RATE
+        value: "0.18"
+      - key: RETAIL_SHIPPING_FEE
+        value: "15000"
